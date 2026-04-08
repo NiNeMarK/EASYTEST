@@ -1,0 +1,26 @@
+<div class="app-container">
+  <div class="green-header">IT 02-2</div>
+
+  <form #regForm="ngForm" (ngSubmit)="onRegister()" class="form-layout">
+    <div class="input-row">
+      <span class="label-text">User</span>
+      <input type="text" name="username" class="input-field" [(ngModel)]="regData.username" required>
+    </div>
+
+    <div class="input-row">
+      <span class="label-text">Password</span>
+      <input type="password" name="password" class="input-field" [(ngModel)]="regData.password" required>
+    </div>
+
+    <div class="input-row">
+      <span class="label-text">Confirm Password</span>
+      <input type="password" name="confirmPassword" class="input-field" [(ngModel)]="regData.confirmPassword" required>
+    </div>
+
+    <div class="button-container">
+      <button type="submit" class="action-btn" [disabled]="!regForm.valid || regData.password !== regData.confirmPassword">
+        สมัครสมาชิก
+      </button>
+    </div>
+  </form>
+</div>
